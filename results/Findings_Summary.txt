@@ -1,0 +1,118 @@
+JAMBOREE EDUCATION — GRADUATE ADMISSION PREDICTION
+FINAL FINDINGS SUMMARY
+
+1. EXECUTIVE SUMMARY
+This analysis examined 500 graduate-school applicant records to understand factors associated with Chance of Admit and to build a predictive model for Jamboree Education.
+
+Academic performance is the strongest part of the applicant profile in this dataset. CGPA has the strongest pairwise association with Chance of Admit (~0.88), followed by GRE Score (~0.81) and TOEFL Score (~0.79). Research experience and LOR strength are also positively associated with higher estimated admission probabilities.
+
+The baseline OLS Linear Regression model achieved a test R² of approximately 0.819, explaining about 82% of the variation in Chance of Admit on unseen data. Train and test performance are very similar, indicating good generalization without meaningful overfitting.
+
+Ridge and Lasso were also evaluated. Neither produced a practically meaningful improvement over Linear Regression, so the simpler and more interpretable Linear Regression model was selected.
+
+The main statistical limitation is non-normality of residuals. Therefore, classical inferential results should be interpreted with caution. The model should be used as a decision-support tool rather than as a guaranteed admission predictor.
+
+2. KEY BUSINESS FINDINGS
+
+• CGPA is the strongest individual association.
+  CGPA has a correlation of approximately 0.88 with Chance of Admit.
+
+• GRE and TOEFL are strong positive predictors.
+  GRE and TOEFL correlations with Chance of Admit are approximately 0.81 and 0.79 respectively.
+
+• Research experience is positively associated with admission probability.
+  Applicants with research experience show higher Chance of Admit values, and the Research coefficient is statistically significant in the OLS model.
+
+• LOR strength is positively associated with Chance of Admit.
+  Higher LOR ratings correspond to higher estimated admission probabilities, with a statistically significant OLS coefficient.
+
+• University Rating and SOP show positive trends but are not individually significant in the multivariate OLS model.
+  This may be influenced by their correlation with other predictors and does not mean they are irrelevant.
+
+• GRE, TOEFL, and CGPA are strongly intercorrelated (~0.81–0.83).
+  They capture overlapping aspects of academic ability.
+
+• Correlation does not imply causation.
+  The analysis identifies associations in the historical dataset; it does not prove that improving one variable will cause admission probability to increase.
+
+3. MODEL PERFORMANCE
+
+Metric                  Train       Test
+------------------------------------------------
+MAE                     0.0425      0.0427
+RMSE                    0.0594      0.0609
+R²                      0.8211      0.8188
+Adjusted R²             0.8179      0.8051
+
+The train-test gaps are very small. The model explains approximately 82% of the variation in Chance of Admit on unseen data and shows no meaningful evidence of overfitting.
+
+4. REGULARIZATION
+
+Model                   Train R²    Test R²
+------------------------------------------------
+Linear Regression        0.8211      0.8188
+Ridge (alpha=1.0)        0.8211      0.8188
+Lasso (alpha=0.001)      0.8210      0.8192
+
+Lasso's slightly higher test R² is negligible and not practically meaningful. At alpha=0.001, Lasso did not shrink any coefficient completely to zero, so no feature was eliminated.
+
+Conclusion: regularization did not materially improve performance. Linear Regression remains the preferred final model because it is simpler and equally effective.
+
+5. REGRESSION DIAGNOSTICS
+
+Residual normality:
+• Shapiro-Wilk W ≈ 0.9291
+• p-value < 0.05
+• Jarque-Bera ≈ 190.099
+• Jarque-Bera p-value ≈ 5.25 × 10^-42
+• Skew ≈ -1.107
+• Kurtosis ≈ 5.551
+
+The residuals are not normally distributed. This limits classical statistical inference, although it does not prevent useful predictive performance.
+
+The analysis also checked heteroscedasticity using the Goldfeld-Quandt test and found no statistically significant evidence of heteroscedasticity.
+
+Multicollinearity is an important consideration because GRE, TOEFL, and CGPA are strongly correlated with one another.
+
+6. FINAL MODEL DECISION
+
+Recommended final model: ORDINARY LEAST SQUARES LINEAR REGRESSION
+
+Reasons:
+• Strong predictive performance
+• Test R² ≈ 0.819
+• Small train-test performance gap
+• Good generalization
+• High interpretability
+• No meaningful improvement from Ridge or Lasso
+• Simpler final solution
+
+7. BUSINESS RECOMMENDATIONS
+
+• Use the model as a guidance and decision-support tool, not an admission guarantee.
+• Use predictions to identify comparatively weak areas in an applicant's profile.
+• Consider CGPA, GRE, TOEFL, research experience, LOR and SOP as counseling dimensions.
+• Encourage relevant research exposure for students targeting research-oriented programs.
+• Collect richer data such as undergraduate institution quality, program/major, target university, work experience, publications, GRE subsection scores, regional context and application year.
+
+8. LIMITATIONS
+
+• 500 observations may not represent all applicant populations or competitive contexts.
+• Historical applicant patterns may not generalize perfectly to future applicants or institutions.
+• Chance of Admit is a continuous estimated value, not an observed admitted/rejected outcome.
+• Residuals are not normally distributed.
+• Associations do not establish causation.
+• Important variables such as detailed recommendation quality, program-specific requirements and application timing are not included.
+• The model should not be treated as a guaranteed predictor of an individual's actual admission outcome.
+
+9. OVERALL CONCLUSION
+
+The analysis demonstrates that a relatively simple Linear Regression model can provide useful predictive and analytical value for Jamboree Education's graduate-admission use case.
+
+CGPA, GRE Score and TOEFL Score are the strongest individual associations with Chance of Admit, while Research Experience and LOR strength also show positive relationships. The final model explains approximately 82% of the variation in the target on unseen data and generalizes well.
+
+Ridge and Lasso did not provide a practically meaningful improvement, making Linear Regression the preferred final solution because of its simplicity and interpretability.
+
+The model should nevertheless be treated as a decision-support system rather than a definitive admission predictor. Its appropriate purpose is to help applicants and counselors understand profile strength, identify areas for improvement, and make more informed decisions based on historical patterns.
+
+END OF FINDINGS SUMMARY
